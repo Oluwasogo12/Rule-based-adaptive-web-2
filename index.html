@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Mastery Assessment | UTME & SSCE Practice</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="logo-text">
+        <span class="logo-main">DMA</span>
+        <span class="logo-sub">Dynamic Mastery</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#subjects" class="nav-link">Subjects</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+      <li><a href="games.html" class="nav-link">🎮 Games</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="toggle-option" id="darkOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</span><span class="toggle-option active" id="lightOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Light</span>
+      </button>
+      <a href="login.html" class="btn btn-ghost btn-sm nav-btn-hide">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm nav-btn-hide">Get Started Free</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- RIGHT-SIDE MOBILE DRAWER -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-drawer" id="mobileNavDrawer">
+  <div class="mnd-header">
+    <div class="nav-logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="logo-text"><span class="logo-main">DMA</span></div>
+    </div>
+    <button class="mnd-close" id="mndClose">✕</button>
+  </div>
+  <a href="#home" class="mnd-link active"><span class="mnd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Home</a>
+  <a href="#subjects" class="mnd-link"><span class="mnd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Subjects</a>
+  <a href="#features" class="mnd-link"><span class="mnd-icon">✨</span> Features</a>
+  <a href="#how-it-works" class="mnd-link"><span class="mnd-icon">🔄</span> How It Works</a>
+  <a href="games.html" class="mnd-link"><span class="mnd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span> Game Zone</a>
+  <div class="mnd-divider"></div>
+  <div style="padding: 8px 16px; display:flex; align-items:center; gap:10px;">
+    <span style="font-size:13px;font-weight:700;color:var(--text-3)">Theme:</span>
+    <button class="theme-toggle" style="margin-left:0">
+      <span class="toggle-option" id="darkOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</span><span class="toggle-option active" id="lightOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Light</span>
+    </button>
+  </div>
+  <div class="mnd-actions">
+    <a href="login.html" class="btn btn-outline btn-full">Login</a>
+    <a href="register.html" class="btn btn-primary btn-full">Get Started Free</a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+  <div class="hero-dots"></div>
+  <!-- Floating decorative emojis -->
+  <span class="hero-emoji he-1" style="opacity:.3;color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="16" y1="18" x2="16.01" y2="18"/><line x1="12" y1="18" x2="12.01" y2="18"/><line x1="8" y1="18" x2="8.01" y2="18"/></svg></span>
+  <span class="hero-emoji he-2" style="opacity:.3;color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
+  <span class="hero-emoji he-3" style="opacity:.3;color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m10 16 1 1"/><path d="m20.5 9.5-.5-.5"/><path d="M2 9c6.667 6 13.333 0 20 6"/></svg></span>
+  <span class="hero-emoji he-4" style="opacity:.3;color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+
+  <div class="hero-container">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>Nigeria's Smartest Exam Prep Platform 🇳🇬</span>
+    </div>
+    <h1 class="hero-title">
+      Study <span class="text-gradient">Smarter.</span><br/>
+      Score <span class="text-gradient">Higher.</span>
+    </h1>
+    <p class="hero-desc">
+      The adaptive system that learns <em>your weaknesses</em> and builds your strengths — 
+      built for UTME and SSCE excellence. Plus a Game Zone to recharge!
+    </p>
+    <div class="hero-actions">
+      <a href="register.html" class="btn btn-fun btn-lg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m3.5 11.5 5 5"/><path d="M18.5 3.5c1.5 1.5 1.5 4.5 0 6L11 17l-5-5 7.5-7.5c1.5-1.5 4.5-1.5 5 .5z"/></svg> Start Practicing Free
+      </a>
+      <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" data-target="13">0</span>
+        <span class="stat-label">Core Subjects</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="500">0</span>+
+        <span class="stat-label">Practice Questions</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="6">0</span>
+        <span class="stat-label">Adaptive Rules</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="3">0</span>
+        <span class="stat-label">Fun Games</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="floating-card card-mastery">
+      <div class="fc-header"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>Your Mastery</span></div>
+      <div class="mastery-bars">
+        <div class="mbar"><span>Maths</span><div class="mbar-track"><div class="mbar-fill" style="--w:72%"></div></div><span>72%</span></div>
+        <div class="mbar"><span>English</span><div class="mbar-track"><div class="mbar-fill" style="--w:88%"></div></div><span>88%</span></div>
+        <div class="mbar"><span>Biology</span><div class="mbar-track"><div class="mbar-fill" style="--w:55%"></div></div><span>55%</span></div>
+        <div class="mbar"><span>Physics</span><div class="mbar-track"><div class="mbar-fill mbar-warn" style="--w:40%"></div></div><span>40%</span></div>
+        <div class="mbar"><span>Chemistry</span><div class="mbar-track"><div class="mbar-fill" style="--w:65%"></div></div><span>65%</span></div>
+      </div>
+    </div>
+    <div class="floating-card card-question">
+      <div class="fc-header"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-1.96-3 2.5 2.5 0 0 1 1.5-4.5 2.5 2.5 0 0 1 2.92-2.5"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 1.96-3 2.5 2.5 0 0 0-1.5-4.5A2.5 2.5 0 0 0 14.5 2z"/></svg></span><span>Adaptive Question</span></div>
+      <p class="q-text">In which organelle does photosynthesis occur?</p>
+      <div class="q-options">
+        <div class="q-opt">A. Mitochondria</div>
+        <div class="q-opt q-correct">B. Chloroplast <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="q-opt">C. Nucleus</div>
+        <div class="q-opt">D. Ribosome</div>
+      </div>
+    </div>
+    <div class="floating-card card-streak">
+      <span class="streak-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+      <div><div class="streak-num">7 Day Streak!</div><div class="streak-sub">Keep it up! 💪</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SUBJECTS ═══ -->
+<section class="subjects-section" id="subjects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Subjects Covered</span>
+      <h2>All Core UTME & SSCE Subjects</h2>
+      <p>Practice across all mandatory subjects with topic-level precision</p>
+    </div>
+    <div class="subjects-grid">
+      <div class="subject-card" data-subject="maths">
+        <span class="sub-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="16" y1="18" x2="16.01" y2="18"/><line x1="12" y1="18" x2="12.01" y2="18"/><line x1="8" y1="18" x2="8.01" y2="18"/></svg></span>
+        <h3>Mathematics</h3>
+        <p>Algebra, Calculus, Geometry, Statistics, Trigonometry & more</p>
+        <div class="sub-topics"><span>Quadratic Eqns</span><span>Vectors</span><span>Sequences</span><span>+12 more</span></div>
+        <a href="dashboard.html" class="sub-cta">Practice Now →</a>
+      </div>
+      <div class="subject-card" data-subject="english">
+        <span class="sub-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span>
+        <h3>English Language</h3>
+        <p>Comprehension, Lexis & Structure, Oral Forms, Summary Writing</p>
+        <div class="sub-topics"><span>Comprehension</span><span>Essay Writing</span><span>Grammar</span><span>+10 more</span></div>
+        <a href="dashboard.html" class="sub-cta">Practice Now →</a>
+      </div>
+      <div class="subject-card" data-subject="biology">
+        <span class="sub-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m10 16 1 1"/><path d="m20.5 9.5-.5-.5"/><path d="M2 9c6.667 6 13.333 0 20 6"/></svg></span>
+        <h3>Biology</h3>
+        <p>Cell Biology, Genetics, Ecology, Evolution, Physiology & more</p>
+        <div class="sub-topics"><span>Cell Division</span><span>Genetics</span><span>Ecology</span><span>+14 more</span></div>
+        <a href="dashboard.html" class="sub-cta">Practice Now →</a>
+      </div>
+      <div class="subject-card" data-subject="chemistry">
+        <span class="sub-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
+        <h3>Chemistry</h3>
+        <p>Organic Chemistry, Stoichiometry, Periodic Table, Bonding & more</p>
+        <div class="sub-topics"><span>Organic Chem</span><span>Electrochemistry</span><span>Bonding</span><span>+11 more</span></div>
+        <a href="dashboard.html" class="sub-cta">Practice Now →</a>
+      </div>
+      <div class="subject-card" data-subject="physics">
+        <span class="sub-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <h3>Physics</h3>
+        <p>Mechanics, Waves, Electricity, Modern Physics, Optics & more</p>
+        <div class="sub-topics"><span>Forces</span><span>Waves</span><span>Electricity</span><span>+13 more</span></div>
+        <a href="dashboard.html" class="sub-cta">Practice Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GAME ZONE TEASER ═══ -->
+<section style="padding:80px 0;background:var(--bg-2);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Game Zone</span>
+      <h2>Study Hard, Play Harder!</h2>
+      <p>After a tough session, recharge with our brain-friendly games — designed to relax and refresh</p>
+    </div>
+    <div class="game-zone-teaser-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:0 auto;">
+      <a href="games.html" style="background:var(--surface);border:2.5px solid var(--border);border-radius:var(--radius-xl);padding:28px;text-align:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:block;cursor:pointer;" onmouseover="this.style.transform='translateY(-8px) scale(1.04)';this.style.borderColor='var(--secondary)'" onmouseout="this.style.transform='';this.style.borderColor=''">
+        <div style="margin-bottom:12px;color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3 style="font-family:var(--font-display);font-size:18px;margin-bottom:6px;">Tic Tac Toe</h3>
+        <p style="font-size:12px;color:var(--text-3);font-weight:600;">vs AI or Friend</p>
+      </a>
+      <a href="games.html" style="background:var(--surface);border:2.5px solid var(--border);border-radius:var(--radius-xl);padding:28px;text-align:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:block;" onmouseover="this.style.transform='translateY(-8px) scale(1.04)';this.style.borderColor='var(--accent-green)'" onmouseout="this.style.transform='';this.style.borderColor=''">
+        <div style="font-size:48px;margin-bottom:12px;">🃏</div>
+        <h3 style="font-family:var(--font-display);font-size:18px;margin-bottom:6px;">Memory Match</h3>
+        <p style="font-size:12px;color:var(--text-3);font-weight:600;">Brain Training</p>
+      </a>
+      <a href="games.html" style="background:var(--surface);border:2.5px solid var(--border);border-radius:var(--radius-xl);padding:28px;text-align:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:block;" onmouseover="this.style.transform='translateY(-8px) scale(1.04)';this.style.borderColor='var(--accent-orange)'" onmouseout="this.style.transform='';this.style.borderColor=''">
+        <div style="font-size:48px;margin-bottom:12px;">🔤</div>
+        <h3 style="font-family:var(--font-display);font-size:18px;margin-bottom:6px;">Word Scramble</h3>
+        <p style="font-size:12px;color:var(--text-3);font-weight:600;">Vocab Boost</p>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="games.html" class="btn btn-fun btn-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg> Go to Game Zone</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">✨ Why DMA?</span>
+      <h2>Built Different. Built for You.</h2>
+      <p>Not just another question bank — an intelligent learning partner</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card feature-big">
+        <div><span class="feat-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span></div>
+        <h3>Adaptive Question Selection</h3>
+        <p>Our rule-based engine monitors your performance in real-time and selects questions that match your current level — harder when you're doing well, simpler when you need support.</p>
+        <div class="feat-rule-chips">
+          <span class="chip chip-red">Weak Area Focus</span>
+          <span class="chip chip-green">Progressive Challenge</span>
+          <span class="chip chip-blue">Spaced Repetition</span>
+        </div>
+      </div>
+      <div class="feature-card"><span class="feat-icon">📈</span><h3>Topic-Level Mastery</h3><p>See exactly where you stand on every single topic across all subjects — not just a vague overall score.</p></div>
+      <div class="feature-card"><span class="feat-icon">🔗</span><h3>Cross-Subject Links</h3><p>Master Vectors in Maths? The system auto-introduces Forces in Physics — because knowledge connects!</p></div>
+      <div class="feature-card"><span class="feat-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><h3>Instant Feedback</h3><p>Every answer gets an explanation — not just ✓ or ✗. Understand <em>why</em> and learn from every mistake.</p></div>
+      <div class="feature-card"><span class="feat-icon">🔑</span><h3>Prerequisite Gating</h3><p>Advanced topics unlock only when you've built the foundation. No skipping steps that will confuse you.</p></div>
+      <div class="feature-card"><span class="feat-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span><h3>Game Zone</h3><p>Three fun, brain-stimulating games to relax after studying. Balance is key to effective learning!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🔄 The Process</span>
+      <h2>How DMA Works</h2>
+      <p>Four simple steps to smarter exam preparation</p>
+    </div>
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Create Your Profile</h3>
+        <p>Sign up, select UTME or SSCE and your target subjects. Under 2 minutes!</p>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Take a Diagnostic</h3>
+        <p>A quick quiz helps the system understand your current level before customizing practice.</p>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Practice Adaptively</h3>
+        <p>The system serves questions based on your mastery — strengthening weak topics, reinforcing strong ones.</p>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3>Track & Play</h3>
+        <p>Monitor your growth with visual charts, then take a fun break in the Game Zone!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RULES ═══ -->
+<section class="rules-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🤖 Under The Hood</span>
+      <h2>The 6 Adaptive Rules</h2>
+      <p>Transparent intelligence — you can always see why the system makes decisions</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card"><div class="rule-number">R1</div><h4>Remedial Focus</h4><p>Score below 60%? Get easier questions in that topic until your mastery improves.</p><div class="rule-threshold"><span>Threshold:</span> &lt; 60%</div></div>
+      <div class="rule-card"><div class="rule-number">R2</div><h4>Progressive Challenge</h4><p>3 correct answers in a row? The difficulty level automatically increases.</p><div class="rule-threshold"><span>Trigger:</span> 3-streak</div></div>
+      <div class="rule-card"><div class="rule-number">R3</div><h4>Mastery Reinforcement</h4><p>Scored above 80%? Topics are reviewed less often using spaced repetition.</p><div class="rule-threshold"><span>Threshold:</span> &gt; 80%</div></div>
+      <div class="rule-card"><div class="rule-number">R4</div><h4>Prerequisite Validation</h4><p>Advanced topics only unlock after 50%+ mastery of required foundational topics.</p><div class="rule-threshold"><span>Min Mastery:</span> ≥ 50%</div></div>
+      <div class="rule-card"><div class="rule-number">R5</div><h4>Cross-Domain Integration</h4><p>Strong in one topic? Related concepts from other subjects are introduced automatically.</p><div class="rule-threshold"><span>Threshold:</span> &gt; 70%</div></div>
+      <div class="rule-card"><div class="rule-number">R6</div><h4>Balanced Practice</h4><p>Sessions always mix recall, application, and analysis for well-rounded learning.</p><div class="rule-threshold"><span>Based on:</span> Bloom's Taxonomy</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <span class="section-tag">Ready to Begin?</span>
+      <h2>Your exam is waiting. Are you? 💪</h2>
+      <p>Join students using adaptive practice to ace UTME and SSCE. Free to start — no credit card needed.</p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-white btn-lg">Create Free Account ✨</a>
+        <a href="login.html" class="btn btn-outline-white btn-lg">Already have an account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:12px;display:inline-flex;">
+          <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="logo-text"><span class="logo-main">DMA</span><span class="logo-sub">Dynamic Mastery</span></div>
+        </a>
+        <p>A rule-based adaptive UTME & SSCE practice system developed at Redeemer's University, Ede.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="quiz.html">Practice Quiz</a></li>
+          <li><a href="games.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg> Game Zone</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Account</h5>
+        <ul>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="admin.html">Admin Dashboard</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Project Info</h5>
+        <ul>
+          <li><a href="#">Redeemer's University</a></li>
+          <li><a href="#">Faculty of Computing</a></li>
+          <li><a href="#">Supervised by Dr. T.V Igbe</a></li>
+          <li><a href="#">February 2026</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Dynamic Mastery Assessment · Final Year Project — Redeemer's University, Ede, Osun State 🎓</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

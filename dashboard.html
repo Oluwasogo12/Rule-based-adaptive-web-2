@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | DMA</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    /* ── Subject Mastery – compact bar list ── */
+    .subject-bars{display:flex;flex-direction:column;gap:10px}
+    .sbar-row{display:grid;grid-template-columns:minmax(120px,160px) 1fr 46px;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .18s}
+    .sbar-row:hover{background:var(--bg-3)}
+    .sbar-label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text-1);min-width:0}
+    .sbar-label span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .sbar-emoji{font-size:15px;flex-shrink:0}
+    .sbar-icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;flex-shrink:0;background:var(--bg-3)}
+    .sbar-icon svg{opacity:.85}
+    .sbar-track{height:7px;background:var(--bg-3);border-radius:50px;overflow:hidden}
+    .sbar-fill{height:100%;border-radius:50px;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+    .sbar-pct{font-family:var(--font-display);font-size:13px;font-weight:800;text-align:right;white-space:nowrap}
+    .sbar-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
+
+    .welcome-banner{background:var(--grad-primary);border-radius:var(--radius-xl);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;position:relative;overflow:hidden}
+    .welcome-banner::before{content:'';position:absolute;width:280px;height:280px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent);border-radius:50%;top:-80px;right:-40px;pointer-events:none}
+    .wb-text h2{font-family:var(--font-display);font-size:24px;color:#fff;margin-bottom:4px}
+    .wb-text p{font-size:13px;color:rgba(255,255,255,.8);font-weight:600}
+    .wb-stats{display:flex;gap:12px;flex-shrink:0}
+    .wb-stat{text-align:center;background:rgba(255,255,255,.15);padding:10px 16px;border-radius:12px;backdrop-filter:blur(8px)}
+    .wb-stat-num{font-family:var(--font-display);font-size:20px;color:#fff;display:block}
+    .wb-stat-lbl{font-size:10px;color:rgba(255,255,255,.75);font-weight:700}
+
+    .quick-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+    .qs-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);padding:18px;display:flex;align-items:center;gap:12px;transition:all var(--transition)}
+    .qs-card:hover{transform:translateY(-3px);border-color:var(--border-2);box-shadow:var(--shadow)}
+    .qs-icon{font-size:26px}
+    .qs-num{font-family:var(--font-display);font-size:26px;line-height:1;display:block}
+    .qs-lbl{font-size:11px;font-weight:700;color:var(--text-3);margin-top:2px}
+
+    .start-cta{background:var(--surface);border:2.5px solid rgba(108,99,255,.25);border-radius:var(--radius-xl);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;background:linear-gradient(135deg,rgba(108,99,255,.06),rgba(255,101,132,.04))}
+    .sc-text h3{font-family:var(--font-display);font-size:19px;margin-bottom:5px}
+    .sc-text p{font-size:13px;color:var(--text-2);font-weight:600;margin-bottom:10px}
+    .sc-rules{display:flex;gap:7px;flex-wrap:wrap}
+    .sc-rule{font-size:11px;font-weight:800;padding:3px 10px;border-radius:50px;border:1.5px solid}
+    .scr1{color:#6c63ff;border-color:rgba(108,99,255,.3);background:rgba(108,99,255,.08)}
+    .scr2{color:#6bcb77;border-color:rgba(107,203,119,.3);background:rgba(107,203,119,.08)}
+    .scr3{color:#ff9f43;border-color:rgba(255,159,67,.3);background:rgba(255,159,67,.08)}
+
+    .sessions-wrap{overflow-x:auto}
+    .sessions-tbl{width:100%;border-collapse:collapse}
+    .sessions-tbl th{background:var(--bg-3);color:var(--text-2);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border)}
+    .sessions-tbl td{padding:12px 14px;font-size:13px;font-weight:700;border-bottom:1px solid var(--border);vertical-align:middle}
+    .sessions-tbl tr:last-child td{border-bottom:none}
+    .sessions-tbl tr:hover td{background:var(--surface-2)}
+    .subj-cell{display:flex;align-items:center;gap:8px}
+    .subj-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .score-cell{display:flex;align-items:center;gap:8px}
+    .score-bar{flex:1;height:5px;background:var(--bg-3);border-radius:3px;overflow:hidden;min-width:50px}
+    .score-fill{height:100%;border-radius:3px}
+    .mpill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:50px}
+    .mp-up{background:rgba(107,203,119,.15);color:#6bcb77}
+    .mp-dn{background:rgba(255,101,132,.15);color:#ff8fab}
+    .mp-eq{background:rgba(157,163,204,.1);color:var(--text-3)}
+    .rule-badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:50px;background:rgba(108,99,255,.1);color:var(--primary-light);border:1px solid rgba(108,99,255,.2)}
+
+    @media(max-width:1100px){.quick-stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:900px){.wb-stats{display:none}}
+    @media(max-width:600px){
+      .sbar-row{grid-template-columns:minmax(0,1fr) 80px 38px;gap:8px}
+      .sbar-label{font-size:12px;gap:5px}
+      .sbar-label span:last-child{white-space:normal;word-break:break-word;line-height:1.2}
+      .sbar-icon{width:22px;height:22px;border-radius:5px}
+      .sbar-pct{font-size:12px}
+      .welcome-banner{flex-direction:column;align-items:flex-start;padding:18px}
+      .start-cta{flex-direction:column;align-items:flex-start}
+      .quick-stats{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:380px){
+      .sbar-row{grid-template-columns:minmax(0,1fr) 60px 34px}
+      .sbar-label{font-size:11px}
+      .sbar-pct{font-size:11px}
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+    <div class="logo-text"><span class="logo-main">DMA</span><span class="logo-sub">Mastery</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="sn-item active"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Dashboard</span></a>
+    <a href="quiz.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-1.96-3 2.5 2.5 0 0 1 1.5-4.5 2.5 2.5 0 0 1 2.92-2.5"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 1.96-3 2.5 2.5 0 0 0-1.5-4.5A2.5 2.5 0 0 0 14.5 2z"/></svg></span><span>Practice Session</span></a>
+    <a href="reports.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>Reports</span></a>
+    <a href="materials.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Study Materials</span></a>
+    <a href="games.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span><span>Game Zone</span><span class="sn-new">NEW</span></a>
+    <a href="profile.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Profile</span></a>
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border)"></div>
+    <a href="login.html" class="sn-item sn-logout"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><span>Logout</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-user">
+      <div class="su-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="su-info"><span class="su-name">David A.</span><span class="su-type">UTME Student</span></div>
+    </div>
+  </div>
+</aside>
+
+<main class="dashboard-main">
+  <header class="dash-header">
+    <button class="sidebar-toggle" id="sidebarToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="dash-header-content">
+      <h1 class="dash-welcome">Student Dashboard</h1>
+      <p class="dash-date" id="dashDate"></p>
+    </div>
+    <div class="dash-header-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="toggle-option" id="darkOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</span>
+        <span class="toggle-option active" id="lightOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Light</span>
+      </button>
+      <div class="streak-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> <span id="streakNum">7</span> Day Streak</div>
+      <a href="quiz.html" class="btn btn-primary btn-sm">Practice</a>
+    </div>
+  </header>
+
+  <div class="dash-content">
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div class="wb-text">
+        <h2>Welcome back, <span id="studentName">Student</span>!</h2>
+        <p>Your adaptive engine is ready. Keep your streak going!</p>
+      </div>
+      <div class="wb-stats">
+        <div class="wb-stat"><span class="wb-stat-num" id="wbAnswered">247</span><span class="wb-stat-lbl">Questions Done</span></div>
+        <div class="wb-stat"><span class="wb-stat-num" id="wbAcc">71%</span><span class="wb-stat-lbl">Accuracy</span></div>
+        <div class="wb-stat"><span class="wb-stat-num" id="wbSess">18</span><span class="wb-stat-lbl">Sessions</span></div>
+      </div>
+    </div>
+
+    <!-- SUBJECT MASTERY RINGS -->
+    <div class="dash-card">
+      <div class="dc-header">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Subject Mastery Overview</h2>
+        <a href="reports.html" class="dc-link">Full Report →</a>
+      </div>
+      <div class="subject-bars" id="ringsContainer"></div>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="quick-stats">
+      <div class="qs-card"><div class="qs-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div><div><span class="qs-num" id="qsAnswered">247</span><span class="qs-lbl">Total Answered</span></div></div>
+      <div class="qs-card"><div class="qs-icon" style="color:#f0a500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></div><div><span class="qs-num" id="qsMastered">3</span><span class="qs-lbl">Topics Mastered ≥80%</span></div></div>
+      <div class="qs-card"><div class="qs-icon" style="color:#e05c6b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div><span class="qs-num" id="qsWeak">4</span><span class="qs-lbl">Weak Topics &lt;60%</span></div></div>
+      <div class="qs-card"><div class="qs-icon" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><span class="qs-num" id="qsTime">14h</span><span class="qs-lbl">Time Studied</span></div></div>
+    </div>
+
+    <!-- START SESSION CTA -->
+    <div class="start-cta">
+      <div class="sc-text">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m3.5 11.5 5 5"/><path d="M18.5 3.5c1.5 1.5 1.5 4.5 0 6L11 17l-5-5 7.5-7.5c1.5-1.5 4.5-1.5 5 .5z"/></svg> Start Adaptive Practice Session</h3>
+        <p>The engine selects questions based on your real-time mastery levels</p>
+        <div class="sc-rules">
+          <span class="sc-rule scr1">R1: Remedial Focus</span>
+          <span class="sc-rule scr2">R2: Progressive Challenge</span>
+          <span class="sc-rule scr3">R3: Spaced Repetition</span>
+        </div>
+      </div>
+      <a href="quiz.html" class="btn btn-fun btn-lg">Start Now</a>
+    </div>
+
+    <!-- RECENT SESSIONS TABLE -->
+    <div class="dash-card">
+      <div class="dc-header">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Recent Sessions</h2>
+        <a href="reports.html" class="dc-link">View All →</a>
+      </div>
+      <div class="sessions-wrap">
+        <table class="sessions-tbl">
+          <thead><tr>
+            <th>Date</th><th>Subject</th><th>Topic</th><th>Score</th><th>Mastery Change</th><th>Rule Applied</th>
+          </tr></thead>
+          <tbody id="sessionsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="dma-store.js"></script>
+<script src="app.js"></script>
+<script>
+/* ════════════════════════════════
+   DASHBOARD SCRIPT — live data from DMAStore
+════════════════════════════════ */
+
+const SUBJECT_ICONS = {
+  maths:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  english:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  biology:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2a5 5 0 0 1 5 5c0 5-5 10-5 10S7 12 7 7a5 5 0 0 1 5-5z"/><circle cx="12" cy="7" r="2"/></svg>`,
+  chemistry:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9 3h6v11l3.4 5.1A1 1 0 0 1 17.6 21H6.4a1 1 0 0 1-.8-1.9L9 14V3z"/><line x1="9" y1="3" x2="15" y2="3"/></svg>`,
+  physics:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+  cs:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  govt:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`,
+  civic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  commerce:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+  economics:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+  geography:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+};
+
+const SUBJECT_DEFS = [
+  {key:'maths',    label:'Mathematics',        subjKey:'Mathematics'},
+  {key:'english',  label:'English Language',   subjKey:'English Language'},
+  {key:'biology',  label:'Biology',            subjKey:'Biology'},
+  {key:'chemistry',label:'Chemistry',          subjKey:'Chemistry'},
+  {key:'physics',  label:'Physics',            subjKey:'Physics'},
+  {key:'cs',       label:'Computer Science',   subjKey:'Computer Science'},
+  {key:'govt',     label:'Government',         subjKey:'Government'},
+  {key:'civic',    label:'Civic Education',    subjKey:'Civic Education'},
+  {key:'commerce', label:'Commerce',           subjKey:'Commerce'},
+  {key:'economics',label:'Economics',          subjKey:'Economics'},
+  {key:'geography',label:'Geography',          subjKey:'Geography'},
+];
+
+const SUBJ_COLORS = {
+  'Mathematics':'#6c63ff','English Language':'#6bcb77','Biology':'#48dbfb',
+  'Chemistry':'#ff6584','Physics':'#ffd93d','Computer Science':'#a78bfa',
+  'Government':'#34d399','Civic Education':'#60a5fa','Commerce':'#fb923c',
+  'Economics':'#f472b6','Geography':'#4ade80',
+};
+
+const SUBJ_CLR = SUBJ_COLORS;
+
+document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-NG',{
+  weekday:'long',day:'numeric',month:'long',year:'numeric'
+});
+
+// ── Load all live data ──
+function loadDashboard() {
+  const stats    = DMAStore.getStats();
+  const mastery  = DMAStore.getMastery();
+  const sessions = DMAStore.getSessions();
+  const streak   = DMAStore.getStreak();
+
+  // Profile / name
+  DMAStore.applyProfileToPage();
+
+  // Streak badge
+  const streakEl = document.getElementById('streakNum');
+  if (streakEl) streakEl.textContent = streak.current;
+
+  // Welcome banner stats
+  const wbAns = document.getElementById('wbAnswered');
+  const wbAcc = document.getElementById('wbAcc');
+  const wbSess= document.getElementById('wbSess');
+  if (wbAns)  wbAns.textContent  = stats.totalAnswered;
+  if (wbAcc)  wbAcc.textContent  = stats.accuracy + '%';
+  if (wbSess) wbSess.textContent = stats.totalSessions;
+
+  // Quick stats
+  const qsAns  = document.getElementById('qsAnswered');
+  const qsMast = document.getElementById('qsMastered');
+  const qsWeak = document.getElementById('qsWeak');
+  const qsTime = document.getElementById('qsTime');
+  if (qsAns)  qsAns.textContent  = stats.totalAnswered;
+  if (qsMast) qsMast.textContent = stats.masteredTopics;
+  if (qsWeak) qsWeak.textContent = stats.weakTopics;
+  if (qsTime) qsTime.textContent = stats.timeStudied;
+
+  // Subject mastery bars
+  buildRings(mastery);
+
+  // Recent sessions table
+  buildSessions(sessions);
+
+  // Calendar
+  buildCalendarLive();
+}
+
+function buildRings(mastery) {
+  const C = document.getElementById('ringsContainer');
+  if (!C) return;
+  C.innerHTML = SUBJECT_DEFS.map(s => {
+    const topics = mastery[s.subjKey] || {};
+    const vals   = Object.values(topics);
+    const pct    = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+    const color  = SUBJ_COLORS[s.subjKey] || '#6c63ff';
+    const label  = pct >= 80 ? 'Mastered' : pct >= 60 ? 'Good' : 'Needs Work';
+    return `<div class="sbar-row" onclick="location.href='reports.html'" title="${s.label} — ${label}">
+      <div class="sbar-label">
+        <span class="sbar-icon" style="color:${color}">${SUBJECT_ICONS[s.key]||''}</span>
+        <span>${s.label}</span>
+      </div>
+      <div class="sbar-track">
+        <div class="sbar-fill" style="width:0%;background:${color}" data-w="${pct}%"></div>
+      </div>
+      <span class="sbar-pct" style="color:${color}">${pct}%</span>
+    </div>`;
+  }).join('');
+  setTimeout(() => document.querySelectorAll('.sbar-fill').forEach(e => e.style.width = e.dataset.w), 80);
+}
+
+function buildSessions(sessions) {
+  const tbody = document.getElementById('sessionsBody');
+  if (!tbody) return;
+  if (sessions.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-3);font-weight:700;">
+      No sessions yet — <a href="quiz.html" style="color:var(--primary)">start your first practice!</a>
+    </td></tr>`;
+    return;
+  }
+  tbody.innerHTML = sessions.slice(0, 5).map(s => {
+    const c  = SUBJ_COLORS[s.subject] || '#6c63ff';
+    const bc = s.score >= 80 ? '#6bcb77' : s.score >= 60 ? '#ffd93d' : '#ff6584';
+    const masteryChange = s.masteryDelta;
+    let mp;
+    if (typeof masteryChange === 'number' && masteryChange !== 0) {
+      mp = masteryChange > 0
+        ? `<span class="mpill mp-up">+${masteryChange}%</span>`
+        : `<span class="mpill mp-dn">${masteryChange}%</span>`;
+    } else {
+      mp = `<span class="mpill mp-eq">—</span>`;
+    }
+    const rule = s.score >= 80 ? 'R3: Mastery' : s.score >= 60 ? 'R2: Challenge' : 'R1: Remedial';
+    return `<tr>
+      <td style="color:var(--text-3);font-size:12px">${s.date}</td>
+      <td><div class="subj-cell"><div class="subj-dot" style="background:${c}"></div>${s.subject}</div></td>
+      <td style="color:var(--text-2)">${s.topic}</td>
+      <td><div class="score-cell"><div class="score-bar"><div class="score-fill" style="width:${s.score}%;background:${bc}"></div></div><strong>${s.score}%</strong></div></td>
+      <td>${mp}</td>
+      <td><span class="rule-badge">${rule}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function buildCalendarLive() {
+  const calEl = document.getElementById('studyCalendar');
+  if (!calEl) return;
+  const now  = new Date();
+  const year = now.getFullYear(), month = now.getMonth();
+  const monthLabel = document.getElementById('monthLabel');
+  if (monthLabel) monthLabel.textContent = now.toLocaleDateString('en-NG',{month:'long',year:'numeric'});
+
+  const firstDay    = new Date(year,month,1).getDay();
+  const daysInMonth = new Date(year,month+1,0).getDate();
+  const today       = now.getDate();
+  const calendar    = DMAStore.getCalendar();
+  const studiedDays = new Set();
+  Object.keys(calendar).forEach(d => {
+    const parts = d.split('-');
+    if (parseInt(parts[0])===year && parseInt(parts[1])-1===month) studiedDays.add(parseInt(parts[2]));
+  });
+
+  calEl.innerHTML = '';
+  ['S','M','T','W','T','F','S'].forEach(d => {
+    const el = document.createElement('div');
+    el.className='cal-day cal-day-label';
+    el.textContent=d;
+    el.style.cssText='opacity:0.4;font-size:10px;font-weight:700;';
+    calEl.appendChild(el);
+  });
+  for(let i=0;i<firstDay;i++){
+    const el=document.createElement('div');el.className='cal-day empty';calEl.appendChild(el);
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const el=document.createElement('div');
+    el.textContent=d;
+    let cls='cal-day';
+    if(d===today) cls+=' today';
+    else if(d<today && studiedDays.has(d)) cls+=' studied';
+    el.className=cls;
+    calEl.appendChild(el);
+  }
+}
+
+// Run on load
+loadDashboard();
+</script>
+</body>
+</html>

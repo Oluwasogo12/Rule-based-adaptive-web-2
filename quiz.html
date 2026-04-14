@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Practice Session | DMA</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+
+  <!-- ── SVG ICON SPRITES ── -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <!-- home -->
+    <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </symbol>
+    <!-- brain/practice -->
+    <symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.16Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.16Z"/>
+    </symbol>
+    <!-- book -->
+    <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </symbol>
+    <!-- bar-chart -->
+    <symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
+    </symbol>
+    <!-- gamepad -->
+    <symbol id="ic-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/>
+      <rect x="2" y="6" width="20" height="12" rx="2"/>
+    </symbol>
+    <!-- user -->
+    <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </symbol>
+    <!-- log-out -->
+    <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+    </symbol>
+    <!-- menu/hamburger -->
+    <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </symbol>
+    <!-- zap/logo -->
+    <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <!-- clock/timer -->
+    <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <!-- moon -->
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+    <!-- sun -->
+    <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </symbol>
+    <!-- book-open -->
+    <symbol id="ic-subject" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+    </symbol>
+    <!-- graduation-cap -->
+    <symbol id="ic-exam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    </symbol>
+    <!-- calendar -->
+    <symbol id="ic-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    </symbol>
+    <!-- rocket -->
+    <symbol id="ic-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m3.5 11.5 1 4 4 1 8-8-5-5z"/><path d="m7.5 7.5 3.5-3.5S17 2 22 2s-2 4.5-2 4.5l-3.5 3.5"/>
+    </symbol>
+    <!-- arrow-right -->
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+    </symbol>
+    <!-- flag/end -->
+    <symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+    </symbol>
+    <!-- refresh -->
+    <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.74"/>
+    </symbol>
+    <!-- trophy -->
+    <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/>
+      <path d="M7 4H17l-1 7a5 5 0 0 1-10 0Z"/><path d="M5 9H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M19 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"/>
+    </symbol>
+    <!-- check-circle -->
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+    </symbol>
+    <!-- x-circle -->
+    <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+    </symbol>
+    <!-- fire/streak -->
+    <symbol id="ic-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+    </symbol>
+    <!-- cpu/adaptive -->
+    <symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+      <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+      <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+    </symbol>
+    <!-- star -->
+    <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+    <!-- alert-circle -->
+    <symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </symbol>
+  </svg>
+
+  <style>
+    /* ══ QUIZ LAYOUT ══ */
+    html, body { height: 100%; overflow-x: hidden; }
+    .quiz-wrap { display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* ── SVG ICON UTILITY ── */
+    .qi { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .qi svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .qi-14 svg { width: 14px; height: 14px; }
+    .qi-16 svg { width: 16px; height: 16px; }
+    .qi-18 svg { width: 18px; height: 18px; }
+    .qi-20 svg { width: 20px; height: 20px; }
+    .qi-24 svg { width: 24px; height: 24px; }
+    .qi-32 svg { width: 32px; height: 32px; }
+    .qi-48 svg { width: 48px; height: 48px; }
+
+    /* ── TOP BAR ── */
+    .qtb {
+      display: flex; align-items: center;
+      background: var(--bg-2); border-bottom: 2px solid var(--border);
+      padding: 0 16px; height: 60px;
+      position: sticky; top: 0; z-index: 100;
+      flex-shrink: 0; gap: 8px; overflow: hidden;
+    }
+    .qtb-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; padding-right: 14px; border-right: 1.5px solid var(--border); flex-shrink: 0; }
+    .qtb-logo-icon {
+      width: 34px; height: 34px; background: var(--grad-primary); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff;
+    }
+    .qtb-logo-text { font-family: var(--font-display); font-size: 18px; color: var(--text-1); }
+    .qtb-meta { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+    .qtb-pill { display: flex; flex-direction: column; padding: 0 14px; border-right: 1.5px solid var(--border); }
+    .qtb-pill-label { font-size: 10px; color: var(--text-3); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+    .qtb-pill-value { font-family: var(--font-display); font-size: 14px; color: var(--text-1); white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+    .qtb-progress-wrap { flex: 1; padding: 0 14px; min-width: 0; border-right: 1.5px solid var(--border); }
+    .qtb-count { font-size: 12px; font-weight: 800; color: var(--text-2); margin-bottom: 4px; }
+    .qtb-bar { height: 5px; background: var(--bg-3); border-radius: 3px; overflow: hidden; }
+    .qtb-bar-fill { height: 100%; background: var(--grad-primary); border-radius: 3px; transition: width .5s ease; }
+    .qtb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding-left: 10px; }
+    .qtb-timer {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 800; color: var(--text-2);
+      background: var(--surface-2); padding: 4px 10px; border-radius: 50px;
+      border: 1.5px solid var(--border-2); white-space: nowrap;
+    }
+    .qtb-timer.warn { color: var(--danger); border-color: rgba(224,92,107,.4); }
+    .qtb-home-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface-2); border: 1.5px solid var(--border-2); border-radius: 10px;
+      padding: 6px 12px; font-size: 12px; font-weight: 800; color: var(--text-2);
+      cursor: pointer; text-decoration: none; white-space: nowrap; transition: all .2s;
+    }
+    .qtb-home-btn:hover { border-color: var(--primary); color: var(--primary-light); }
+    .qtb-ham {
+      background: var(--surface-2); border: 1.5px solid var(--border-2); border-radius: 10px;
+      padding: 7px 9px; cursor: pointer; display: none; flex-shrink: 0;
+      color: var(--text-2); align-items: center; justify-content: center;
+    }
+
+    /* ── BODY: sidebar + content ── */
+    .quiz-body { display: flex; flex: 1; }
+
+    /* ── SIDEBAR ── */
+    .quiz-sb {
+      width: 190px; flex-shrink: 0;
+      background: var(--bg-2); border-right: 2px solid var(--border);
+      display: flex; flex-direction: column; padding: 16px 0;
+      position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
+    }
+    .qsb-link {
+      display: flex; align-items: center; gap: 10px; padding: 11px 18px;
+      font-size: 13px; font-weight: 700; color: var(--text-2);
+      transition: all .2s; text-decoration: none;
+    }
+    .qsb-link:hover { background: var(--surface-2); color: var(--text-1); }
+    .qsb-link.active {
+      background: linear-gradient(135deg, rgba(58,123,213,.12), rgba(58,123,213,.05));
+      color: var(--primary-light); border-left: 3px solid var(--primary);
+    }
+    .qsb-divider { height: 1px; background: var(--border); margin: 8px 14px; }
+    .qsb-bottom { margin-top: auto; }
+
+    /* ── MOBILE SIDEBAR OVERLAY ── */
+    .qsb-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55);
+      backdrop-filter: blur(3px); z-index: 200;
+    }
+    .qsb-overlay.open { display: block; }
+    .quiz-sb.mobile-open { transform: translateX(0) !important; box-shadow: 4px 0 40px rgba(0,0,0,.5); }
+
+    /* ── MAIN CONTENT ── */
+    .quiz-content { flex: 1; padding: 24px; overflow-y: auto; min-width: 0; }
+
+    /* ── SCREENS ── */
+    .qscreen { display: none; }
+    .qscreen.active { display: block; }
+
+    /* ── SETUP SCREEN ── */
+    .setup-wrap { max-width: 660px; margin: 0 auto; }
+    .setup-header { text-align: center; margin-bottom: 28px; }
+    .setup-header-icon {
+      width: 64px; height: 64px; background: var(--grad-primary); border-radius: 20px;
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(58,123,213,.3);
+    }
+    .setup-header h1 { font-family: var(--font-display); font-size: 30px; margin-bottom: 6px; }
+    .setup-header p { color: var(--text-2); font-size: 14px; font-weight: 600; }
+    .setup-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl); padding: 26px; display: flex; flex-direction: column; gap: 20px; }
+    .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sf-group { display: flex; flex-direction: column; gap: 7px; }
+    .sf-group label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--text-2); text-transform: uppercase; letter-spacing: .5px; }
+    .sf-group select { background: var(--bg-3); border: 2px solid var(--border-2); border-radius: 12px; padding: 11px 14px; font-size: 14px; font-weight: 700; color: var(--text-1); outline: none; transition: border .2s; font-family: var(--font); }
+    .sf-group select:focus { border-color: var(--primary); }
+    .numq-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .numq-btn { padding: 8px 18px; border-radius: 50px; font-size: 14px; font-weight: 800; background: var(--bg-3); color: var(--text-2); border: 2px solid var(--border-2); cursor: pointer; transition: all .2s; }
+    .numq-btn:hover, .numq-btn.sel { background: var(--primary); border-color: var(--primary); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 0 var(--primary-dark); }
+    .start-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+
+    /* ── ACTIVE QUIZ ── */
+    .session-prog { margin-bottom: 20px; }
+    .sp-bar { height: 7px; background: var(--bg-3); border-radius: 4px; overflow: hidden; }
+    .sp-fill { height: 100%; background: var(--grad-primary); border-radius: 4px; transition: width .6s ease; }
+    .sp-lbl { font-size: 11px; font-weight: 800; color: var(--text-3); text-align: right; margin-top: 4px; }
+    .q-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl); padding: 24px; margin-bottom: 18px; }
+    .q-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-tag { font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 50px; display: flex; align-items: center; gap: 4px; }
+    .qt-diff { background: rgba(240,165,0,.12); color: #c8960a; }
+    .qt-subj { background: rgba(58,123,213,.12); color: #5a96e8; }
+    .qt-topic { background: rgba(46,213,115,.12); color: #26a85b; }
+    .q-num-lbl { font-size: 11px; font-weight: 800; color: var(--text-3); margin-bottom: 8px; }
+    .q-text { font-size: 18px; font-weight: 700; line-height: 1.65; color: var(--text-1); }
+
+    /* ── RADIO OPTIONS ── */
+    .opts-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .opt-lbl {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; background: var(--surface);
+      border: 2px solid var(--border-2); border-radius: 14px;
+      cursor: pointer; transition: all .2s; font-size: 15px; font-weight: 700;
+      position: relative; user-select: none;
+    }
+    .opt-lbl:hover { border-color: var(--primary); background: rgba(58,123,213,.04); }
+    .opt-lbl input[type=radio] { display: none; }
+    .opt-circle { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--border-2); flex-shrink: 0; transition: all .2s; position: relative; }
+    .opt-lbl:has(input:checked) .opt-circle { border-color: var(--primary); }
+    .opt-lbl:has(input:checked) .opt-circle::after { content: ''; position: absolute; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .opt-lbl:has(input:checked) { border-color: var(--primary); background: rgba(58,123,213,.06); }
+    .opt-letter { width: 28px; height: 28px; border-radius: 8px; background: var(--bg-3); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex-shrink: 0; transition: all .2s; }
+    .opt-lbl:has(input:checked) .opt-letter { background: rgba(58,123,213,.2); color: var(--primary-light); }
+    /* Post-submit states — revealed only on results screen */
+    .opt-lbl.correct { border-color: var(--border-2) !important; background: var(--surface) !important; }
+    .opt-lbl.wrong   { border-color: var(--border-2) !important; background: var(--surface) !important; }
+    .opt-lbl.correct .opt-letter { background: var(--bg-3); color: var(--text-2); }
+    .opt-lbl.wrong   .opt-letter { background: var(--bg-3); color: var(--text-2); }
+    /* Results screen breakdown styles */
+    .rs-bd-correct { color: var(--accent-green) !important; }
+    .rs-bd-wrong   { color: var(--danger) !important; }
+
+    /* ── SUBMIT ROW ── */
+    .submit-row { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+    .streak-mini {
+      display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800;
+      background: rgba(240,165,0,.12); color: #c8960a; padding: 6px 14px; border-radius: 50px;
+    }
+    .end-quiz-btn {
+      display: flex; align-items: center; gap: 6px; margin-left: auto;
+      background: transparent; border: 1.5px solid var(--danger); border-radius: 10px;
+      padding: 8px 14px; font-size: 13px; font-weight: 800; color: var(--danger);
+      cursor: pointer; transition: all .2s; font-family: var(--font);
+    }
+    .end-quiz-btn:hover { background: rgba(224,92,107,.08); }
+
+    /* ── RESULTS SCREEN ── */
+    .results-wrap { max-width: 700px; margin: 0 auto; text-align: center; padding: 20px 0; }
+    .rs-icon-wrap {
+      width: 88px; height: 88px; border-radius: 28px; margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .rs-icon-trophy { background: linear-gradient(135deg,#f0a500,#e8790a); color: #fff; box-shadow: 0 8px 32px rgba(240,165,0,.35); }
+    .rs-icon-good   { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 32px rgba(58,123,213,.35); }
+    .rs-icon-keep   { background: linear-gradient(135deg,#e05c6b,#c0435a); color: #fff; box-shadow: 0 8px 32px rgba(224,92,107,.3); }
+    .rs-title { font-family: var(--font-display); font-size: 34px; margin-bottom: 6px; }
+    .rs-sub { font-size: 15px; color: var(--text-2); font-weight: 600; margin-bottom: 24px; }
+    .rs-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 22px; }
+    .rs-stat { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-lg); padding: 16px 12px; }
+    .rs-stat-n { font-family: var(--font-display); font-size: 26px; display: block; margin-bottom: 3px; }
+    .rs-stat-l { font-size: 11px; font-weight: 700; color: var(--text-3); }
+    .rs-adaptive {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: rgba(58,123,213,.07); border: 2px solid rgba(58,123,213,.18);
+      border-radius: var(--radius-lg); padding: 15px 18px; margin-bottom: 20px; text-align: left;
+      font-size: 13px; font-weight: 700; color: var(--text-2); line-height: 1.65;
+    }
+    .rs-adaptive-icon { flex-shrink: 0; color: var(--primary-light); margin-top: 1px; }
+    .rs-adaptive strong { color: var(--primary-light); }
+    .rs-breakdown { text-align: left; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 22px; }
+    .rs-bd-title { font-family: var(--font-display); font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rs-bd-item { display: flex; align-items: flex-start; flex-direction: column; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; }
+    .rs-bd-item:last-child { border-bottom: none; }
+    .rs-bd-header { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .rs-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .rs-q-num { color: var(--text-3); min-width: 24px; font-size: 11px; flex-shrink: 0; }
+    .rs-q-text { flex: 1; color: var(--text-1); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rs-q-badge { display: flex; align-items: center; gap: 4px; white-space: nowrap; margin-left: auto; font-size: 11px; }
+    .rs-bd-detail { margin-left: 40px; display: flex; flex-direction: column; gap: 4px; width: calc(100% - 40px); }
+    .rs-ans-wrong { font-size: 11px; color: var(--danger); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .rs-ans-correct-small { font-size: 11px; color: var(--accent-green); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .rs-expl { font-size: 11px; color: var(--text-3); background: var(--bg-3); padding: 7px 10px; border-radius: 8px; line-height: 1.6; margin-top: 2px; }
+    .rs-expl strong { color: var(--text-2); }
+    .rs-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    /* btn helper with icon */
+    .btn-icon { display: flex; align-items: center; gap: 8px; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      .quiz-sb {
+        position: fixed; top: 0; left: 0; height: 100vh; z-index: 201;
+        transform: translateX(-100%); transition: transform .3s ease;
+      }
+      .qtb-ham { display: flex; }
+      .qtb-meta .qtb-pill:not(:first-child) { display: none; }
+    }
+    @media (max-width: 680px) {
+      .qtb { height: 54px; padding: 0 10px; gap: 6px; }
+      .qtb-logo-text { display: none; }
+      .qtb-meta { display: none; }
+      .qtb-progress-wrap { border-right: none; padding: 0 8px; }
+      .qtb-home-btn .qtb-home-label { display: none; }
+      .qtb-home-btn { padding: 6px 9px; }
+      .quiz-content { padding: 14px; }
+      .q-text { font-size: 15px; }
+      .opt-lbl { padding: 12px 14px; font-size: 14px; }
+      .rs-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .sf-row { grid-template-columns: 1fr; }
+      .setup-header h1 { font-size: 24px; }
+      .setup-header-icon { width: 52px; height: 52px; border-radius: 16px; }
+      .rs-title { font-size: 26px; }
+      .rs-icon-wrap { width: 72px; height: 72px; border-radius: 22px; }
+      .submit-row { gap: 8px; }
+      .end-quiz-btn .end-label { display: none; }
+      .end-quiz-btn { padding: 8px 10px; }
+    }
+    @media (max-width: 480px) {
+      .quiz-content { padding: 10px; }
+      .q-card { padding: 16px; }
+      .q-text { font-size: 14px; }
+      .opt-lbl { padding: 10px 12px; font-size: 13px; gap: 10px; }
+      .opt-circle { width: 18px; height: 18px; }
+      .opt-letter { width: 24px; height: 24px; font-size: 11px; border-radius: 6px; }
+      .numq-row { gap: 6px; }
+      .numq-btn { padding: 7px 13px; font-size: 13px; }
+      .rs-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .rs-stat-n { font-size: 22px; }
+      .rs-btns { flex-direction: column; align-items: stretch; }
+      .rs-btns .btn { text-align: center; justify-content: center; }
+      .rs-q-text { white-space: normal; }
+      .setup-card { padding: 18px; }
+    }
+    @media (max-width: 360px) {
+      .qtb-timer .timer-label { display: none; }
+      .q-tags { gap: 5px; }
+      .q-tag { font-size: 9px; padding: 2px 8px; }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="qsb-overlay" id="qsbOverlay"></div>
+
+<div class="quiz-wrap">
+
+  <!-- ── TOP BAR ── -->
+  <header class="qtb">
+    <button class="qtb-ham" id="qsbToggle" aria-label="Menu">
+      <span class="qi qi-18"><svg><use href="#ic-menu"/></svg></span>
+    </button>
+    <a href="dashboard.html" class="qtb-logo">
+      <div class="qtb-logo-icon">
+        <span class="qi qi-18"><svg><use href="#ic-zap"/></svg></span>
+      </div>
+      <span class="qtb-logo-text">DMA</span>
+    </a>
+    <div class="qtb-meta">
+      <div class="qtb-pill">
+        <span class="qtb-pill-label">Subject</span>
+        <span class="qtb-pill-value" id="qtbSubject">—</span>
+      </div>
+      <div class="qtb-pill">
+        <span class="qtb-pill-label">Exam</span>
+        <span class="qtb-pill-value" id="qtbTopic">—</span>
+      </div>
+    </div>
+    <div class="qtb-progress-wrap">
+      <div class="qtb-count" id="qtbCount">Setup</div>
+      <div class="qtb-bar"><div class="qtb-bar-fill" id="qtbFill" style="width:0%"></div></div>
+    </div>
+    <div class="qtb-right">
+      <div class="qtb-timer" id="qtbTimer">
+        <span class="qi qi-14"><svg><use href="#ic-clock"/></svg></span>
+        <span class="timer-label">00:00</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" style="flex-shrink:0">
+        <span class="toggle-option active" id="darkOpt">
+          <span class="qi qi-14"><svg><use href="#ic-moon"/></svg></span>
+        </span>
+        <span class="toggle-option" id="lightOpt">
+          <span class="qi qi-14"><svg><use href="#ic-sun"/></svg></span>
+        </span>
+      </button>
+      <a href="dashboard.html" class="qtb-home-btn">
+        <span class="qi qi-14"><svg><use href="#ic-home"/></svg></span>
+        <span class="qtb-home-label">Dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ── BODY ── -->
+  <div class="quiz-body">
+
+    <!-- Sidebar nav -->
+    <nav class="quiz-sb" id="quizSidebar">
+      <a href="dashboard.html" class="qsb-link">
+        <span class="qi qi-16"><svg><use href="#ic-home"/></svg></span> Dashboard
+      </a>
+      <a href="quiz.html" class="qsb-link active">
+        <span class="qi qi-16"><svg><use href="#ic-brain"/></svg></span> Practice
+      </a>
+      <a href="materials.html" class="qsb-link">
+        <span class="qi qi-16"><svg><use href="#ic-book"/></svg></span> Study Materials
+      </a>
+      <a href="reports.html" class="qsb-link">
+        <span class="qi qi-16"><svg><use href="#ic-chart"/></svg></span> Reports
+      </a>
+      <a href="games.html" class="qsb-link">
+        <span class="qi qi-16"><svg><use href="#ic-game"/></svg></span> Game Zone
+      </a>
+      <a href="profile.html" class="qsb-link">
+        <span class="qi qi-16"><svg><use href="#ic-user"/></svg></span> Profile
+      </a>
+      <div class="qsb-divider"></div>
+      <div class="qsb-bottom">
+        <a href="login.html" class="qsb-link" style="color:var(--danger)">
+          <span class="qi qi-16"><svg><use href="#ic-logout"/></svg></span> Logout
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="quiz-content">
+
+      <!-- ══ SCREEN: SETUP ══ -->
+      <div class="qscreen active" id="screenSetup">
+        <div class="setup-wrap">
+          <div class="setup-header">
+            <div class="setup-header-icon">
+              <span class="qi qi-32"><svg><use href="#ic-brain"/></svg></span>
+            </div>
+            <h1>Start Practice Session</h1>
+            <p>Select your subject, exam type, and year to begin</p>
+          </div>
+          <div class="setup-card">
+            <div class="sf-row">
+              <div class="sf-group">
+                <label>
+                  <span class="qi qi-14"><svg><use href="#ic-subject"/></svg></span>
+                  Subject
+                </label>
+                <select id="sfSubject">
+                  <option value="">Any Subject (Adaptive)</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="English Language">English Language</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Government">Government</option>
+                  <option value="Civic Education">Civic Education</option>
+                  <option value="Commerce">Commerce</option>
+                  <option value="Economics">Economics</option>
+                  <option value="Geography">Geography</option>
+                </select>
+              </div>
+              <div class="sf-group">
+                <label>
+                  <span class="qi qi-14"><svg><use href="#ic-exam"/></svg></span>
+                  Exam Type
+                </label>
+                <select id="sfExamType">
+                  <option value="JAMB">JAMB (UTME)</option>
+                  <option value="WAEC">WAEC (SSCE)</option>
+                </select>
+              </div>
+            </div>
+            <div class="sf-group">
+              <label>
+                <span class="qi qi-14"><svg><use href="#ic-cal"/></svg></span>
+                Year
+              </label>
+              <div class="numq-row">
+                <div class="numq-btn sel" onclick="pickYear(this)">2020</div>
+                <div class="numq-btn" onclick="pickYear(this)">2021</div>
+                <div class="numq-btn" onclick="pickYear(this)">2022</div>
+                <div class="numq-btn" onclick="pickYear(this)">2023</div>
+                <div class="numq-btn" onclick="pickYear(this)">2024</div>
+              </div>
+            </div>
+            <button class="btn btn-fun btn-full btn-lg start-btn" onclick="startSession()">
+              <span class="qi qi-18"><svg><use href="#ic-rocket"/></svg></span>
+              Start Practice Session
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SCREEN: ACTIVE QUIZ ══ -->
+      <div class="qscreen" id="screenQuiz">
+        <div class="session-prog">
+          <div class="sp-bar"><div class="sp-fill" id="spFill" style="width:0%"></div></div>
+          <div class="sp-lbl" id="spLbl"></div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-tags">
+            <span class="q-tag qt-diff" id="tagDiff">Medium</span>
+            <span class="q-tag qt-subj" id="tagSubj">MCQ</span>
+            <span class="q-tag qt-topic" id="tagTopic">Algebra</span>
+          </div>
+          <div class="q-num-lbl" id="qNumLbl">Question 1 of 10</div>
+          <div class="q-text" id="qText">Loading…</div>
+        </div>
+
+        <div class="opts-list" id="optsList"></div>
+
+        <div class="submit-row">
+          <button class="btn btn-primary btn-lg btn-icon" id="submitBtn" onclick="submitAnswer()">
+            <span class="qi qi-16"><svg><use href="#ic-arrow-right"/></svg></span>
+            Next Question
+          </button>
+          <div class="streak-mini" id="streakBadge" style="display:none">
+            <span class="qi qi-14"><svg><use href="#ic-fire"/></svg></span>
+            <span id="streakNum">0</span> streak
+          </div>
+          <button class="end-quiz-btn" onclick="confirmEndQuiz()">
+            <span class="qi qi-14"><svg><use href="#ic-flag"/></svg></span>
+            <span class="end-label">End Quiz</span>
+          </button>
+        </div>
+
+        <div id="fbPanel" style="display:none"></div>
+      </div>
+
+      <!-- ══ SCREEN: RESULTS ══ -->
+      <div class="qscreen" id="screenResults">
+        <div class="results-wrap">
+          <div class="rs-icon-wrap" id="rsIconWrap">
+            <span class="qi qi-48" id="rsIcon"></span>
+          </div>
+          <h1 class="rs-title" id="rsTitle">Session Complete!</h1>
+          <p class="rs-sub" id="rsSub"></p>
+          <div class="rs-grid" id="rsGrid"></div>
+          <div class="rs-adaptive" id="rsAdaptive"></div>
+          <div class="rs-breakdown" id="rsBreakdown"></div>
+          <div class="rs-btns">
+            <button class="btn btn-fun btn-lg btn-icon" onclick="resetToSetup()">
+              <span class="qi qi-16"><svg><use href="#ic-refresh"/></svg></span> New Session
+            </button>
+            <a href="reports.html" class="btn btn-primary btn-lg btn-icon">
+              <span class="qi qi-16"><svg><use href="#ic-chart"/></svg></span> View Report
+            </a>
+            <a href="dashboard.html" class="btn btn-outline btn-lg btn-icon">
+              <span class="qi qi-16"><svg><use href="#ic-home"/></svg></span> Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end quiz-content -->
+  </div><!-- end quiz-body -->
+</div><!-- end quiz-wrap -->
+
+<script src="dma-store.js"></script>
+<script src="app.js"></script>
+<script>
+/* ════════════════════════════════════
+   QUIZ SESSION ENGINE
+════════════════════════════════════ */
+
+// ── Sidebar mobile toggle ──
+(function() {
+  const toggle = document.getElementById('qsbToggle');
+  const sb = document.getElementById('quizSidebar');
+  const ov = document.getElementById('qsbOverlay');
+  toggle?.addEventListener('click', () => {
+    sb.classList.toggle('mobile-open');
+    ov.classList.toggle('open');
+    document.body.style.overflow = sb.classList.contains('mobile-open') ? 'hidden' : '';
+  });
+  ov?.addEventListener('click', () => {
+    sb.classList.remove('mobile-open');
+    ov.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  sb?.querySelectorAll('.qsb-link').forEach(l => l.addEventListener('click', () => {
+    if (window.innerWidth <= 900) {
+      sb.classList.remove('mobile-open');
+      ov.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }));
+})();
+
+// ── Year picker ──
+let sessionYear = 2020;
+function pickYear(el) {
+  document.querySelectorAll('.numq-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  sessionYear = parseInt(el.textContent);
+}
+
+// ── Screen switcher ──
+function showScreen(id) {
+  document.querySelectorAll('.qscreen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Question bank ──
+const QUESTIONS = [
+  { text:'If x² − 4 = 0, find the value of x where x > 0.', opts:['A) −2','B) 2','C) 0','D) 4'], ans:'B', exp:'Since x²−4=0, x²=4, so x=±2. Since x>0, x = 2 is the answer.', diff:'Medium', subj:'Mathematics', topic:'Algebra' },
+  { text:'Which organelle is responsible for photosynthesis in plant cells?', opts:['A) Mitochondria','B) Ribosome','C) Chloroplast','D) Nucleus'], ans:'C', exp:'Chloroplasts contain chlorophyll and are the site of photosynthesis, converting light energy to glucose.', diff:'Easy', subj:'Biology', topic:'Cell Biology' },
+  { text:'What is the speed of light in a vacuum?', opts:['A) 3×10⁶ m/s','B) 3×10⁸ m/s','C) 3×10¹⁰ m/s','D) 3×10⁴ m/s'], ans:'B', exp:'The speed of light in a vacuum is approximately 3×10⁸ metres per second.', diff:'Easy', subj:'Physics', topic:'Waves & Light' },
+  { text:'In a solution with pH 3, what is the concentration of H⁺ ions (mol/L)?', opts:['A) 10⁻¹¹','B) 10⁻³','C) 10³','D) 10⁻⁷'], ans:'B', exp:'pH = −log[H⁺], so pH=3 means [H⁺] = 10⁻³ mol/L.', diff:'Medium', subj:'Chemistry', topic:'Acids & Bases' },
+  { text:'Which sentence contains a grammatical error?', opts:['A) She has been waiting for two hours.','B) They was playing football yesterday.','C) He went to the market.','D) I have finished my homework.'], ans:'B', exp:'"They" requires "were", not "was". Correct: "They were playing football yesterday."', diff:'Easy', subj:'English Language', topic:'Grammar' },
+  { text:'A body moves with uniform velocity. What is the net force on it?', opts:['A) Equal to weight','B) Greater than zero','C) Zero','D) Cannot be determined'], ans:'C', exp:"By Newton's First Law, constant velocity means zero acceleration, so net force = zero.", diff:'Medium', subj:'Physics', topic:'Mechanics' },
+  { text:'If log₂(x) = 5, what is the value of x?', opts:['A) 10','B) 25','C) 32','D) 64'], ans:'C', exp:'log₂(x)=5 means 2⁵=x. Therefore x = 32.', diff:'Hard', subj:'Mathematics', topic:'Logarithms' },
+  { text:'What is the chemical formula for glucose?', opts:['A) C₁₂H₂₂O₁₁','B) C₆H₁₂O₆','C) CH₄','D) C₂H₅OH'], ans:'B', exp:'Glucose (a monosaccharide) has the formula C₆H₁₂O₆.', diff:'Easy', subj:'Chemistry', topic:'Organic Chemistry' },
+  { text:'Which process describes water moving across a semi-permeable membrane from low to high solute concentration?', opts:['A) Diffusion','B) Active Transport','C) Osmosis','D) Facilitated Diffusion'], ans:'C', exp:'Osmosis is the movement of water across a semi-permeable membrane down the water potential gradient.', diff:'Medium', subj:'Biology', topic:'Cell Transport' },
+  { text:'A UTME candidate scored 280 out of 400. What percentage is this?', opts:['A) 65%','B) 70%','C) 72%','D) 75%'], ans:'B', exp:'(280÷400)×100 = 70%.', diff:'Easy', subj:'Mathematics', topic:'Percentages' },
+];
+
+// ── Session state ──
+const S = { questions:[], idx:0, answers:[], streak:0, year:2020, elapsed:0, timer:null, submitted:false };
+
+function startSession() {
+  const sub = document.getElementById('sfSubject').value;
+  const examType = document.getElementById('sfExamType').value;
+  S.year = sessionYear;
+  S.examType = examType;
+  S.questions = [...QUESTIONS].sort(() => Math.random() - .5);
+  S.idx = 0; S.answers = []; S.streak = 0; S.elapsed = 0; S.submitted = false;
+
+  document.getElementById('qtbSubject').textContent = sub || 'Mixed';
+  document.getElementById('qtbTopic').textContent = examType + ' ' + S.year;
+
+  clearInterval(S.timer);
+  S.timer = setInterval(() => {
+    S.elapsed++;
+    const m = String(Math.floor(S.elapsed/60)).padStart(2,'0');
+    const sec = String(S.elapsed%60).padStart(2,'0');
+    const el = document.getElementById('qtbTimer');
+    el.querySelector('.timer-label').textContent = `${m}:${sec}`;
+    if (S.elapsed > 1800) el.classList.add('warn'); else el.classList.remove('warn');
+  }, 1000);
+
+  showScreen('screenQuiz');
+  renderQ();
+}
+
+function renderQ() {
+  const q = S.questions[S.idx];
+  const n = S.idx + 1, tot = S.questions.length;
+  S.submitted = false;
+
+  // Top bar
+  document.getElementById('qtbCount').textContent = `Question ${n} of ${tot}`;
+  document.getElementById('qtbFill').style.width = `${((n-1)/tot)*100}%`;
+  document.getElementById('qtbSubject').textContent = q.subj;
+  document.getElementById('qtbTopic').textContent = S.year;
+
+  // Progress
+  document.getElementById('spFill').style.width = `${((n-1)/tot)*100}%`;
+  document.getElementById('spLbl').textContent = `Question ${n} of ${tot} · ${tot-(n-1)} remaining`;
+
+  // Tags + text
+  document.getElementById('tagDiff').textContent = q.diff;
+  document.getElementById('tagSubj').textContent = q.subj;
+  document.getElementById('tagTopic').textContent = q.topic;
+  document.getElementById('qNumLbl').textContent = `Question ${n} of ${tot}`;
+  document.getElementById('qText').textContent = q.text;
+
+  // Options
+  const LTRS = ['A','B','C','D'];
+  document.getElementById('optsList').innerHTML = q.opts.map((opt, i) => `
+    <label class="opt-lbl" id="opt${i}">
+      <input type="radio" name="qans" value="${LTRS[i]}">
+      <div class="opt-circle"></div>
+      <div class="opt-letter">${LTRS[i]}</div>
+      <span>${opt.substring(3)}</span>
+    </label>`).join('');
+
+  // Reset submit button
+  const sb = document.getElementById('submitBtn');
+  const isLast = (S.idx + 1) >= S.questions.length;
+  sb.disabled = false;
+  sb.innerHTML = isLast
+    ? `<span class="qi qi-16"><svg><use href="#ic-flag"/></svg></span> Finish Quiz`
+    : `<span class="qi qi-16"><svg><use href="#ic-arrow-right"/></svg></span> Next Question`;
+
+  // Hide feedback panel
+  const fp = document.getElementById('fbPanel');
+  if (fp) { fp.style.display = 'none'; fp.innerHTML = ''; }
+
+  // Streak badge
+  const badge = document.getElementById('streakBadge');
+  if (S.streak > 1) { badge.style.display='flex'; document.getElementById('streakNum').textContent=S.streak; }
+  else badge.style.display='none';
+}
+
+function submitAnswer() {
+  if (S.submitted) return;
+  const sel = document.querySelector('input[name="qans"]:checked');
+  if (!sel) {
+    const sb = document.getElementById('submitBtn');
+    const isLast = S.idx >= S.questions.length - 1;
+    const prev = sb.innerHTML;
+    sb.innerHTML = `<span class="qi qi-16"><svg><use href="#ic-alert"/></svg></span> Pick an answer first`;
+    setTimeout(() => { sb.innerHTML = prev; }, 1500);
+    return;
+  }
+  S.submitted = true;
+
+  const q = S.questions[S.idx];
+  const chosen = sel.value;
+  const correct = chosen === q.ans;
+  if (correct) S.streak++; else S.streak = 0;
+  S.answers.push({ q, chosen, correct });
+
+  /* BACKEND: POST api/quiz_answer.php { question_id, answer, is_correct } */
+
+  // Update streak badge
+  const badge = document.getElementById('streakBadge');
+  if (S.streak > 1) { badge.style.display='flex'; document.getElementById('streakNum').textContent=S.streak; }
+  else badge.style.display='none';
+
+  // Advance or finish
+  if (S.idx < S.questions.length - 1) {
+    S.idx++;
+    renderQ();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    finishSession();
+  }
+}
+
+function confirmEndQuiz() {
+  if (S.answers.length === 0) {
+    if (!confirm("You haven't answered any questions yet. End the quiz anyway?")) return;
+  }
+  finishSession();
+}
+
+function finishSession() {
+  clearInterval(S.timer);
+  const total = S.answers.length;
+  const correct = S.answers.filter(a => a.correct).length;
+  const score = total > 0 ? Math.round((correct/total)*100) : 0;
+  const mins = String(Math.floor(S.elapsed/60)).padStart(2,'0');
+  const secs = String(S.elapsed%60).padStart(2,'0');
+
+  // Determine dominant subject & topic from this session
+  const subjectCounts = {};
+  const topicCounts = {};
+  S.answers.forEach(a => {
+    subjectCounts[a.q.subj] = (subjectCounts[a.q.subj]||0) + 1;
+    topicCounts[a.q.topic]  = (topicCounts[a.q.topic]||0) + 1;
+  });
+  const dominantSubj  = Object.entries(subjectCounts).sort((a,b)=>b[1]-a[1])[0]?.[0] || 'Mixed';
+  const dominantTopic = Object.entries(topicCounts).sort((a,b)=>b[1]-a[1])[0]?.[0] || 'General';
+
+  // Save session to shared store
+  if (typeof DMAStore !== 'undefined') {
+    DMAStore.addSession({
+      date:    new Date().toISOString().slice(0,10),
+      subject: dominantSubj,
+      topic:   dominantTopic,
+      score,
+      correct,
+      total,
+      elapsed: S.elapsed,
+      examType: S.examType || 'JAMB',
+      year:    S.year,
+      answers: S.answers.map(a => ({ subj: a.q.subj, topic: a.q.topic, correct: a.correct })),
+    });
+  }
+
+  /* BACKEND: POST api/quiz_complete.php { score, correct, total, time_elapsed } */
+
+  // Result icon
+  const iconWrap = document.getElementById('rsIconWrap');
+  const rsIcon = document.getElementById('rsIcon');
+  if (score >= 80) {
+    iconWrap.className = 'rs-icon-wrap rs-icon-trophy';
+    rsIcon.innerHTML = '<svg><use href="#ic-trophy"/></svg>';
+  } else if (score >= 60) {
+    iconWrap.className = 'rs-icon-wrap rs-icon-good';
+    rsIcon.innerHTML = '<svg><use href="#ic-star"/></svg>';
+  } else {
+    iconWrap.className = 'rs-icon-wrap rs-icon-keep';
+    rsIcon.innerHTML = '<svg><use href="#ic-brain"/></svg>';
+  }
+
+  document.getElementById('rsTitle').textContent = score>=80?'Outstanding!':score>=60?'Well Done!':'Keep Practising!';
+  document.getElementById('rsSub').textContent = `You scored ${score}% — ${correct} of ${total} correct`;
+
+  document.getElementById('rsGrid').innerHTML = `
+    <div class="rs-stat"><span class="rs-stat-n" style="color:var(--primary)">${score}%</span><span class="rs-stat-l">Score</span></div>
+    <div class="rs-stat"><span class="rs-stat-n" style="color:var(--accent-green)">${correct}</span><span class="rs-stat-l">Correct</span></div>
+    <div class="rs-stat"><span class="rs-stat-n" style="color:var(--danger)">${total-correct}</span><span class="rs-stat-l">Wrong</span></div>
+    <div class="rs-stat"><span class="rs-stat-n" style="color:var(--accent-yellow)">${mins}:${secs}</span><span class="rs-stat-l">Time</span></div>`;
+
+  const adaptiveMsg = score < 60
+    ? '<strong>R1 — Remedial Focus:</strong> Your next session will prioritise weaker topics with easier questions to build your foundation.'
+    : score < 80
+      ? '<strong>R2 — Progressive Challenge:</strong> Difficulty increases slightly next session to keep you challenged.'
+      : '<strong>R3 — Mastery Reinforcement:</strong> Excellent mastery! Topics will be spaced and revisited less frequently.';
+  document.getElementById('rsAdaptive').innerHTML = `
+    <span class="rs-adaptive-icon qi qi-20"><svg><use href="#ic-cpu"/></svg></span>
+    <span>${adaptiveMsg}</span>`;
+
+  const bd = document.getElementById('rsBreakdown');
+  const missedCount = S.answers.filter(a => !a.correct).length;
+  const titleHtml = missedCount > 0
+    ? `Question Breakdown <span style="font-size:12px;font-weight:700;color:var(--danger);background:rgba(224,92,107,.1);padding:2px 10px;border-radius:50px">${missedCount} missed</span>`
+    : `Question Breakdown <span style="font-size:12px;font-weight:700;color:var(--accent-green);background:rgba(46,213,115,.1);padding:2px 10px;border-radius:50px">All correct!</span>`;
+
+  bd.innerHTML = `<div class="rs-bd-title">${titleHtml}</div>` +
+    S.answers.map((a,i) => {
+      const correctText = a.q.opts.find(o => o.startsWith(a.q.ans+')'))?.substring(3) || a.q.ans;
+      const chosenText  = a.q.opts.find(o => o.startsWith(a.chosen+')'))?.substring(3) || a.chosen;
+      const dotColor = a.correct ? 'var(--accent-green)' : 'var(--danger)';
+      const badgeColor = a.correct ? 'var(--accent-green)' : 'var(--danger)';
+      const checkIcon = a.correct
+        ? `<svg width="12" height="12"><use href="#ic-check"/></svg>`
+        : `<svg width="12" height="12"><use href="#ic-x"/></svg>`;
+      const detail = a.correct
+        ? `<div class="rs-bd-detail"><div class="rs-ans-correct-small">${checkIcon} ${a.chosen}) ${correctText}</div></div>`
+        : `<div class="rs-bd-detail">
+             <div class="rs-ans-wrong"><svg width="11" height="11"><use href="#ic-x"/></svg> Your answer: ${a.chosen}) ${chosenText}</div>
+             <div class="rs-ans-correct-small"><svg width="11" height="11"><use href="#ic-check"/></svg> Correct: ${a.q.ans}) ${correctText}</div>
+             <div class="rs-expl"><strong>Explanation:</strong> ${a.q.exp}</div>
+           </div>`;
+      return `<div class="rs-bd-item">
+        <div class="rs-bd-header">
+          <div class="rs-dot" style="background:${dotColor}"></div>
+          <span class="rs-q-num">Q${i+1}</span>
+          <span class="rs-q-text">${a.q.text.substring(0,68)}${a.q.text.length>68?'…':''}</span>
+          <span class="rs-q-badge" style="color:${badgeColor}">${checkIcon} ${a.chosen}</span>
+        </div>
+        ${detail}
+      </div>`;
+    }).join('');
+
+  showScreen('screenResults');
+}
+
+function resetToSetup() {
+  clearInterval(S.timer);
+  document.getElementById('qtbCount').textContent = 'Setup';
+  document.getElementById('qtbFill').style.width = '0%';
+  document.getElementById('qtbTimer').querySelector('.timer-label').textContent = '00:00';
+  document.getElementById('qtbSubject').textContent = '—';
+  document.getElementById('qtbTopic').textContent = '—';
+  showScreen('screenSetup');
+}
+</script>
+</body>
+</html>

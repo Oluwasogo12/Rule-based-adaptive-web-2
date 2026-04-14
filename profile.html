@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile | DMA</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    .profile-grid { display: grid; grid-template-columns: 300px 1fr; gap: 22px; }
+    .profile-left { display: flex; flex-direction: column; gap: 16px; }
+    .profile-avatar-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl); padding: 28px; text-align: center; }
+    .big-avatar { width: 90px; height: 90px; background: var(--grad-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 36px; margin: 0 auto 14px; }
+    .profile-name { font-family: var(--font-display); font-size: 22px; margin-bottom: 4px; }
+    .profile-type { font-size: 12px; font-weight: 800; color: var(--text-3); background: var(--bg-3); padding: 3px 12px; border-radius: 50px; display: inline-block; margin-bottom: 16px; }
+    .profile-stats-mini { display: flex; gap: 12px; justify-content: center; }
+    .psm { text-align: center; }
+    .psm-num { font-family: var(--font-display); font-size: 22px; display: block; }
+    .psm-lbl { font-size: 11px; font-weight: 700; color: var(--text-3); }
+    .profile-form { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl); padding: 24px; }
+    .pf-title { font-family: var(--font-display); font-size: 18px; margin-bottom: 18px; }
+    .pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .pf-group { display: flex; flex-direction: column; gap: 6px; }
+    .pf-group label { font-size: 12px; font-weight: 800; color: var(--text-2); text-transform: uppercase; letter-spacing: .5px; }
+    .pf-group input, .pf-group select { background: var(--bg-3); border: 2px solid var(--border-2); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--text-1); outline: none; transition: border .2s; font-family: var(--font); }
+    .pf-group input:focus, .pf-group select:focus { border-color: var(--primary); }
+    .pf-group input:disabled { opacity: .55; cursor: not-allowed; }
+    @media(max-width:900px){ .profile-grid{grid-template-columns:1fr} }
+    @media(max-width:600px){ .pf-row{grid-template-columns:1fr} .profile-stats-mini{gap:20px} }
+  </style>
+</head>
+<body class="dashboard-body">
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+    <div class="logo-text"><span class="logo-main">DMA</span><span class="logo-sub">Mastery</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Dashboard</span></a>
+    <a href="quiz.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-1.96-3 2.5 2.5 0 0 1 1.5-4.5 2.5 2.5 0 0 1 2.92-2.5"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 1.96-3 2.5 2.5 0 0 0-1.5-4.5A2.5 2.5 0 0 0 14.5 2z"/></svg></span><span>Practice Session</span></a>
+    <a href="reports.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>Reports</span></a>
+    <a href="materials.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Study Materials</span></a>
+    <a href="games.html" class="sn-item"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span><span>Game Zone</span><span class="sn-new">NEW</span></a>
+    <a href="profile.html" class="sn-item active"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Profile</span></a>
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border)"></div>
+    <a href="login.html" class="sn-item sn-logout"><span class="sn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><span>Logout</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-user">
+      <div class="su-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="su-info"><span class="su-name">David A.</span><span class="su-type">UTME Student</span></div>
+    </div>
+  </div>
+</aside>
+
+<main class="dashboard-main">
+  <header class="dash-header">
+    <button class="sidebar-toggle" id="sidebarToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="dash-header-content">
+      <h1 class="dash-welcome">My Profile</h1>
+      <p class="dash-date">Manage your account and exam settings</p>
+    </div>
+    <div class="dash-header-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="toggle-option" id="darkOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</span>
+        <span class="toggle-option active" id="lightOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Light</span>
+      </button>
+      <a href="quiz.html" class="btn btn-primary btn-sm">Practice</a>
+    </div>
+  </header>
+
+  <div class="dash-content">
+    <div class="profile-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="profile-left">
+        <div class="profile-avatar-card">
+          <div class="big-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="profile-name" id="profileDisplayName">David Anjorin</div>
+          <div class="profile-type">UTME Student</div>
+          <div class="profile-stats-mini">
+            <div class="psm"><span class="psm-num" style="color:var(--primary)">247</span><span class="psm-lbl">Questions</span></div>
+            <div class="psm"><span class="psm-num" style="color:var(--accent-green)">71%</span><span class="psm-lbl">Accuracy</span></div>
+            <div class="psm"><span class="psm-num" style="color:var(--accent-yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>7</span><span class="psm-lbl">Streak</span></div>
+          </div>
+          <div style="margin-top:16px">
+            <button class="btn btn-outline btn-full" style="margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Change Avatar</button>
+            <button class="btn btn-danger btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Delete Account</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dc-header"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg> Achievements</h2></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="background:var(--bg-3);border-radius:14px;padding:14px;text-align:center">
+              <div style="margin-bottom:8px;color:#f0a500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+              <div style="font-size:12px;font-weight:800;color:var(--accent-yellow)">7-Day Streak</div>
+            </div>
+            <div style="background:var(--bg-3);border-radius:14px;padding:14px;text-align:center">
+              <div style="margin-bottom:8px;color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-1.96-3 2.5 2.5 0 0 1 1.5-4.5 2.5 2.5 0 0 1 2.92-2.5"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 1.96-3 2.5 2.5 0 0 0-1.5-4.5A2.5 2.5 0 0 0 14.5 2z"/></svg></div>
+              <div style="font-size:12px;font-weight:800;color:var(--primary-light)">100 Questions</div>
+            </div>
+            <div style="background:var(--bg-3);border-radius:14px;padding:14px;text-align:center;opacity:.4">
+              <div style="margin-bottom:8px;color:var(--text-3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></div>
+              <div style="font-size:12px;font-weight:800;color:var(--text-3)">Top Scorer 🔒</div>
+            </div>
+            <div style="background:var(--bg-3);border-radius:14px;padding:14px;text-align:center;opacity:.4">
+              <div style="margin-bottom:8px;color:var(--text-3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div style="font-size:12px;font-weight:800;color:var(--text-3)">Perfect Score 🔒</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="profile-form">
+          <div class="pf-title">Personal Information</div>
+          <div class="pf-row">
+            <div class="pf-group"><label>First Name</label><input type="text" id="pfFirstName" value="David"/></div>
+            <div class="pf-group"><label>Last Name</label><input type="text" id="pfLastName" value="Anjorin"/></div>
+          </div>
+          <div class="pf-row">
+            <div class="pf-group"><label>Email Address</label><input type="email" value="david@run.edu.ng"/></div>
+            <div class="pf-group"><label>Phone Number</label><input type="tel" value="+234 800 000 0000"/></div>
+          </div>
+          <div class="pf-row">
+            <div class="pf-group"><label>Matric Number</label><input type="text" value="RUN/CMP/22/12854" disabled/></div>
+            <div class="pf-group"><label>Department</label><input type="text" value="Computer Science" disabled/></div>
+          </div>
+          <button class="btn btn-primary" onclick="saveProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Changes</button>
+        </div>
+
+        <div class="profile-form">
+          <div class="pf-title">Exam Configuration</div>
+          <div class="pf-row">
+            <div class="pf-group">
+              <label>Exam Type</label>
+              <select>
+                <option selected>UTME (University)</option>
+                <option>SSCE (Secondary)</option>
+                <option>Both</option>
+              </select>
+            </div>
+            <div class="pf-group">
+              <label>Target Year</label>
+              <select>
+                <option>2026</option><option>2027</option>
+              </select>
+            </div>
+          </div>
+          <div class="pf-group" style="margin-bottom:14px">
+            <label>Target University / Institution</label>
+            <input type="text" placeholder="e.g. University of Lagos"/>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Exam settings saved!')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Exam Settings</button>
+        </div>
+
+        <div class="profile-form">
+          <div class="pf-title">Change Password</div>
+          <div class="pf-row">
+            <div class="pf-group"><label>Current Password</label><input type="password" placeholder="••••••••"/></div>
+            <div class="pf-group"><label>New Password</label><input type="password" placeholder="Min. 8 characters"/></div>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Password changed! (Connect to api/profile/password.php)')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Update Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="dma-store.js"></script>
+<script src="app.js"></script>
+<script>
+// Load saved profile on page open
+(function(){
+  const p = DMAStore.getProfile();
+  if (p.firstName) document.getElementById('pfFirstName').value = p.firstName;
+  if (p.lastName)  document.getElementById('pfLastName').value  = p.lastName;
+  if (p.email)     { const em = document.querySelector('input[type="email"]'); if(em) em.value = p.email; }
+  if (p.phone)     { const ph = document.querySelector('input[type="tel"]');   if(ph) ph.value = p.phone; }
+  if (p.matric)    { const ma = document.querySelectorAll('input[disabled]')[0]; if(ma) ma.value = p.matric; }
+  if (p.department){ const de = document.querySelectorAll('input[disabled]')[1]; if(de) de.value = p.department; }
+  if (p.examType)  { const et = document.querySelector('select'); if(et) { Array.from(et.options).forEach(o=>{ if(o.value===p.examType||o.textContent.includes(p.examType)) o.selected=true; }); } }
+  if (p.targetUni) { const tu = document.querySelector('input[placeholder*="University"]'); if(tu) tu.value = p.targetUni; }
+
+  // Stats
+  const stats = DMAStore.getStats();
+  const streak = DMAStore.getStreak();
+  const psmEls = document.querySelectorAll('.psm-num');
+  if (psmEls[0]) psmEls[0].textContent = stats.totalAnswered;
+  if (psmEls[1]) psmEls[1].textContent = stats.accuracy + '%';
+  if (psmEls[2]) { psmEls[2].innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>${streak.current}`; }
+
+  // Achievements — dynamic based on stats
+  updateAchievements(stats, streak);
+
+  DMAStore.applyProfileToPage();
+})();
+
+function updateAchievements(stats, streak) {
+  const grid = document.querySelector('.profile-left .dash-card > div[style*="grid"]');
+  if (!grid) return;
+  const cards = grid.querySelectorAll('div[style*="background"]');
+  // card 0 = streak, card 1 = 100 questions, card 2 = top scorer, card 3 = perfect score
+  if (cards[0]) cards[0].style.opacity = streak.current >= 7 ? '1' : '0.4';
+  if (cards[1]) cards[1].style.opacity = stats.totalAnswered >= 100 ? '1' : '0.4';
+  if (cards[2]) cards[2].style.opacity = stats.accuracy >= 90 ? '1' : '0.4';
+  if (cards[3]) cards[3].style.opacity = stats.totalSessions > 0 && stats.accuracy === 100 ? '1' : '0.4';
+}
+
+function saveProfile(){
+  const first = document.getElementById('pfFirstName').value.trim();
+  const last  = document.getElementById('pfLastName').value.trim();
+  const email = document.querySelector('input[type="email"]')?.value.trim() || '';
+  const phone = document.querySelector('input[type="tel"]')?.value.trim() || '';
+  const targetUni = document.querySelector('input[placeholder*="University"]')?.value.trim() || '';
+  const examType  = document.querySelector('select')?.value || 'UTME';
+
+  DMAStore.saveProfile({ firstName:first, lastName:last, email, phone, targetUni, examType });
+
+  const full = (first+' '+last).trim();
+  const pdn  = document.getElementById('profileDisplayName');
+  if (pdn && full) pdn.textContent = full;
+  DMAStore.applyProfileToPage();
+  alert('Profile updated!');
+}
+</script>
+</body>
+</html>
